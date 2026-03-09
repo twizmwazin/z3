@@ -1879,7 +1879,7 @@ for d in _all_dirs:
     if os.path.isdir(d):
       d = os.path.join(d, 'libz3.%s' % _ext)
       if os.path.isfile(d):
-        _lib = ctypes.CDLL(d)
+        _lib = ctypes.PyDLL(d)
         break
   except Exception as e:
     _failures += [e]
@@ -1888,7 +1888,7 @@ for d in _all_dirs:
 if _lib is None:
   # If all else failed, ask the system to find it.
   try:
-    _lib = ctypes.CDLL('libz3.%s' % _ext)
+    _lib = ctypes.PyDLL('libz3.%s' % _ext)
   except Exception as e:
     _failures += [e]
     pass
